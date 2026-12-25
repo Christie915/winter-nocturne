@@ -1,0 +1,90 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071326"><meta name="robots" content="noindex,nofollow"><title>For Jennifer · A Christmas Nocturne</title>
+<style>
+@font-face{font-family:script;font-display:swap;src:url(letter.ttf)}*{box-sizing:border-box}body{background:#080e1c;color:#fff1d4;margin:0;text-align:center;font-family:Georgia,'Times New Roman','Songti SC',SimSun,serif;--gold:#efd19b}button,input{cursor:pointer;touch-action:manipulation}button{background:none;border:none;color:inherit;font:inherit;padding:0;min-width:44px;min-height:44px;-webkit-tap-highlight-color:transparent}button:hover{color:white;filter:brightness(1.14)}[hidden]{display:none!important}
+main,#room,#veil,#sun,canvas,#date{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}main{pointer-events:auto;overflow:auto;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding: max(5vh,env(safe-area-inset-top)) 18px max(4vh,env(safe-area-inset-bottom));min-height:0}
+#room{background:url(night.webp) center 54%/cover;transition:filter 3s;overflow:hidden}
+#room canvas{position:absolute;mix-blend-mode:screen} #sun{transition:opacity 1s linear}#sun{background:radial-gradient(ellipse at 55% 27%,#ffd5a8bb,#ffa97842 30%,transparent 67%);mix-blend-mode:screen}
+#veil{background:linear-gradient(#030b1c99,#02102b66 33%,transparent 60%,#050917b3 84%,#040916ed)}.listening #veil{background:linear-gradient(#020715e6,transparent 35%,#00051411 49%,#010617e0 76%,#020816)}.winter #room{filter:saturate(.56) brightness(.74) hue-rotate(7deg)}
+small{font:11px Georgia;letter-spacing:.32em;color:var(--gold);text-transform:uppercase;display:flex;gap:14px;align-items:center;justify-content:center}small:before,small:after{content:'';height:1px;width:40px;background:linear-gradient(90deg,transparent,#dec296)}small:after{transform:rotate(180deg)}
+#front{height:100%;min-height:490px;display:flex;flex-direction:column;justify-content:space-between;text-shadow:0 2px 16px #010613}
+h1{font:clamp(44px,min(13vw,8vh),94px)/1.15 script;margin:5vh 0 0;color:#ffeac3;text-shadow:0 3px 19px #000,0 0 32px #d6a24677}h1 span{display:block;font-size:1.55em}p{letter-spacing:.16em;font-size:15px}
+#open{display:block;margin:auto;font-size:13px;letter-spacing:.27em;text-shadow:0 1px 5px black}
+#open svg{width:clamp(132px,21vh,190px);display:block;margin:0 auto 10px;filter:drop-shadow(0 8px 15px #0008);transition:.7s}
+#open:active svg{transform:translateY(-12px) rotate(-4deg)}footer{font-style:italic;letter-spacing:.12em;font-size:14px;color:var(--gold);margin-top:3vh}
+#player{width:min(100%,540px);height:100%;min-height:385px;display:flex;flex-direction:column;justify-content:space-between;animation:reveal 1.4s}h2{font-size:clamp(25px,6vw,34px);font-weight:400;margin:.6em 0}#heading{font:33px script;color:var(--gold)}
+#lyrics{min-height:113px;display:grid;align-content:end;padding-bottom:20px;text-shadow:0 1px 9px black}#en{font:italic clamp(19px,4vw,23px)/1.25 Georgia}#cn{font-size:14px;letter-spacing:.06em;margin-top:10px;line-height:1.6}
+#bar{width:100%;height:28px;margin:0;accent-color:var(--gold);appearance:none;background:linear-gradient(to right,var(--gold) var(--x),#ffffff47 var(--x)) center/100% 2px no-repeat}#bar::-webkit-slider-thumb{appearance:none;background:#ffe8bf;width:11px;height:11px;border-radius:50%}
+#times,nav{display:flex;justify-content:space-between;align-items:center}#times{font:12px Georgia;letter-spacing:.1em;color:#eedbc1}nav{margin-top:12px}nav svg{height:23px;width:23px;vertical-align:middle;fill:currentColor}#toggle{border:1px solid var(--gold);height:58px;width:58px;border-radius:50%;background:#ffe8c212}#toggle svg{width:28px;height:28px}
+#date{background:#030713;display:grid;place-items:center;opacity:0;font:48px script;transition:opacity .85s}
+dialog{background:#fff3dc;color:#50352a;width:min(92vw,450px);border:5px double #b69866;padding:28px 20px 18px;max-height:90dvh;box-shadow:0 12px 60px #0007}dialog[open]{animation:reveal .7s}dialog::backdrop{background:#020819b8;backdrop-filter:blur(6px)}dialog p{font-size:14px;letter-spacing:.02em;line-height:1.8}dialog b{font:38px script;color:#842f36}dialog button{border-bottom:1px solid #b69866}#error{position:fixed;top:10px;background:#461f28}
+@keyframes reveal{from{opacity:0;transform:translateY(12px)}}@media(max-width:650px){#room{background-position:45% center}small{font-size:10px;letter-spacing:.24em}small:after,small:before{width:24px}#front{width:100%}h1{margin-top:7vh}#veil{background:linear-gradient(#030819a8,#000d2544 46%,transparent 63%,#03091ccc)}}@media(max-height:580px){h1{margin-top:8px;font-size:43px}#front{min-height:410px}#open svg{width:112px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}canvas{display:none}}
+</style>
+<div id="room"><canvas aria-hidden="true"></canvas></div><div id="sun" style="opacity:0"></div><div id="veil"></div>
+<style>
+body:not(.salon) #room,body:not(.salon) #veil,.salon #sky{display:none}
+body:not(.salon) #sky{display:block;touch-action:none;pointer-events:auto;cursor:grab;background:radial-gradient(ellipse at 50% 53%,#104045 0,#092233 32%,#050d21 62%,#020611 94%)}
+body.winter:not(.salon) #sky{background:radial-gradient(ellipse at 50% 55%,#31446a,#101936 45%,#04091b 82%)}
+body:not(.salon) main{pointer-events:none;padding-top:max(3svh,env(safe-area-inset-top));padding-bottom:max(2svh,env(safe-area-inset-bottom))}
+main button,main input{pointer-events:auto}
+body:not(.salon) h1{margin:1.6svh 0 0;font-size:min(5.5svh,11vw);line-height:1.02}
+body:not(.salon) #front p{margin:1svh 0;font-size:min(1.9svh,15px)}
+body:not(.salon) #open svg{width:min(12svh,110px);margin-bottom:0}
+body:not(.salon) footer{margin-top:1svh}
+#scene,#motion{position:fixed;bottom:max(3svh,env(safe-area-inset-bottom));border-radius:32px;color:#eadaba;background:#061326aa;border:1px solid #f3ddac45;font:12px Georgia;letter-spacing:.1em;padding:0 11px;min-height:36px}
+#scene{left:4vw}#motion{right:4vw}.salon #motion{display:none}
+.listening #scene,.listening #motion{bottom:auto;top:max(2svh,env(safe-area-inset-top))}
+#cue{position:fixed;left:50%;transform:translate(-50%,-50%);pointer-events:none;font:12px Georgia;letter-spacing:.12em;color:#f4dab0;white-space:nowrap}
+.salon #cue,.listening #cue{display:none}
+#date{z-index:5}
+body:not(.salon) .bauble{left:0;top:0;will-change:transform;min-width:0;min-height:0}
+body:not(.salon) .bauble img{animation:none}
+@media(max-height:660px){body:not(.salon) footer{display:none}body:not(.salon) #front{min-height:0}#cue{font-size:10px}}
+</style>
+<canvas id="sky" aria-label="轻触切换圣诞树、散开的粒子和爱心，左右拖动旋转" tabindex="0"></canvas>
+<main><section id="front"><div><small>A Christmas Nocturne</small><h1>Merry Christmas,<span>Jennifer</span></h1><p>圣诞快乐，浩珺老师</p></div>
+<div><button id="open" aria-label="拆开信封，播放音乐"><svg viewBox="0 0 210 140">
+<defs><linearGradient id="paper" x2=".2" y2="1"><stop stop-color="#fff4dc"/><stop offset="1" stop-color="#c9a578"/></linearGradient><radialGradient id="wax"><stop stop-color="#b33739"/><stop offset=".8" stop-color="#781022"/><stop offset=".94" stop-color="#c04741"/><stop offset="1" stop-color="#64111e"/></radialGradient></defs>
+<g transform="rotate(-4 105 70)" stroke="#ac8556" fill="url(#paper)"><rect x="8" y="12" width="194" height="116" rx="3"/><path d="M8 128L105 49 202 128Z"/><path d="M8 13L98 83Q105 88 112 83L202 13Z"/><path d="M17 15L105 79 193 15" fill="none"/><circle cx="105" cy="75" r="22" fill="url(#wax)" stroke="#691220"/></g><text x="94" y="80" font-family="script" font-size="23" fill="#f9c787">J</text></svg>轻触拆信</button><footer>For Jennifer</footer></div></section>
+<section id="player" hidden><header><div id="heading">For Jennifer</div><small id="part"></small><h2 id="title"></h2></header><div>
+<div id="lyrics"><div id="en"></div><div id="cn"></div></div>
+<input type="range" min="0" step=".1" max="629.66" value="0" id="bar" aria-label="播放进度"><div id="times"><span id="now"></span><span id="length"></span></div>
+<nav><button id="home" aria-label="返回封面"><svg viewBox="0 0 24 24"><path d="M21 11H6l6-6-1-1-8 8 8 8 1-1-6-6h15Z"/></svg></button>
+<button id="prev" aria-label="上一曲"><svg viewBox="0 0 24 24"><path d="M4 4h2v16H4zM20 4 7 12l13 8Z"/></svg></button>
+<button id="toggle" aria-label="播放"><svg viewBox="0 0 24 24"><path id="symbol"/></svg></button>
+<button id="next" aria-label="下一曲"><svg viewBox="0 0 24 24"><path d="M18 4h2v16h-2zM4 4l13 8-13 8Z"/></svg></button>
+<button id="read" aria-label="阅读祝福"><svg viewBox="0 0 24 24"><path d="M2 5H22V19H2ZM2 5L12 13 22 5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></nav></div></section>
+<div id="error" hidden></div></main><div id="date">December 23</div>
+<dialog id="letter"><b>To Jennifer,</b><p><i>Some moments stay with us<br>long after they have passed.<br>Thank you for being part of mine.</i></p><p>有些时光，在结束很久之后，<br>依然留在我们心里。<br>谢谢你，曾经出现在我的时光里。</p><p><i>May your days be filled with music,<br>your winters with warmth,<br>and your future with everything you dream of.</i></p><p>愿你的生活始终有音乐相伴，<br>愿你的冬天永远温暖，<br>愿你的未来，拥有你所向往的一切。</p><b style="font-size:30px">Merry Christmas</b><p>圣诞快乐，浩珺老师。</p><button id="close">收起信笺</button>　<button id="again">重新聆听</button></dialog>
+<style>
+@media(orientation:portrait){
+ #room{background-image:url(winter.webp);background-size:var(--bw,100%) var(--bh,100%);background-position:61% 46%}
+ main{padding-top:max(3svh,env(safe-area-inset-top));padding-bottom:max(2svh,env(safe-area-inset-bottom))}
+ h1{margin-top:2.3svh;font-size:min(11vw,5.45svh);line-height:1.05}
+ #front p{font-size:clamp(12px,1.75svh,16px);margin-top:1.3svh}
+ #open svg{width:clamp(88px,14svh,145px);margin-bottom:3px}
+ footer{margin-top:1svh;font-size:12px}
+ #veil{background:linear-gradient(#01091b66,transparent 33%,transparent 70%,#020716de)}
+ #lyrics{padding-bottom:5px}nav{margin-top:3px}
+}
+@media(orientation:portrait) and (max-height:700px){.listening #lyrics{min-height:65px}#en{font-size:15px}#cn{font-size:12px;margin-top:3px}#toggle{width:44px;height:44px}#bar{height:18px}.listening #branches .bauble:nth-child(n+4){display:none}} #branches{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.bauble{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);display:grid;place-items:center}
+.bauble img{width:var(--side);height:calc(var(--side)*1.19);border:2px ridge #ffe3a6;outline:1px solid #74411f;background:ivory;object-fit:cover;object-position:50% 36%;box-shadow:0 3px 7px #080200cf,0 0 9px #ffb84055;transform:rotate(var(--tilt));transform-origin:50% 0;animation:swing 4s ease-in-out infinite alternate}
+.bauble:before{content:'';height:11px;width:6px;border:1px solid #e9b455;border-radius:50%;position:absolute;top:calc(50% - var(--side)*.59 - 8px)}
+@keyframes swing{to{transform:rotate(calc(var(--tilt) + 3deg))}}
+#gallery{padding:8px;background:#140e0b;color:#ffe3b1;width:fit-content;max-width:92vw;border:1px solid #b89866}
+#big{display:block;max-width:85vw;max-height:70dvh;touch-action:pan-y;margin:auto}
+#gallery button{font-size:24px}
+#studio{position:fixed;top:45%;left:2%;background:#091020da;border:1px solid #ab9166;border-radius:8px;color:#ffe6b4;font-size:13px;padding:5px 10px;max-width:38vw}
+#studio button{display:block;width:100%}
+#studio output{font-size:11px}
+</style>
+<div id="branches"></div>
+<div id="cue">左右拖动 · 轻触散开</div><button id="scene">看琴房</button><button id="motion">暂停旋转</button><div id="studio" hidden><input type="file" accept="image/*" multiple hidden id="pick"><button id="choose">添加照片</button><button hidden id="save">保存离线版</button><output id="status">仅本机预览</output></div>
+<dialog id="gallery" aria-label="圣诞树相册"><img alt="照片" id="big"><nav><button id="backImg" aria-label="上一张">‹</button><span id="count"></span><button id="forwardImg" aria-label="下一张">›</button><button id="exitImg" aria-label="收起照片">×</button></nav></dialog>
+<script type="application/json" id="memories">[]</script>
+<audio playsinline webkit-playsinline x5-playsinline preload="metadata" src="music.m4a"></audio><script src="lyrics.js"></script><script src="app.js?v=8"></script></html>
+
+
+
+
+
